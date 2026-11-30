@@ -69,7 +69,7 @@ export function GestionarFichaModal({
         <div className="modal-patient-summary" style={{ background: 'var(--bg-primary)', border: '1px solid var(--border-color)', padding: '1.25rem', borderRadius: '14px', marginBottom: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0 0 0.5rem 0', color: 'var(--text-primary)' }}>{selectedPaciente.paciente.nombres}</h3>
-            <div className="patient-meta-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1.25rem', fontSize: '0.8.5rem', color: 'var(--text-secondary)' }}>
+            <div className="patient-meta-row" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem 1.25rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
               <span>DNI: <strong style={{ color: 'var(--text-primary)' }}>{selectedPaciente.paciente.dni}</strong></span>
               <span>Código: <strong style={{ color: 'var(--text-primary)' }}>{selectedPaciente.paciente.codigo}</strong></span>
               <span>Edad: <strong style={{ color: 'var(--text-primary)' }}>{selectedPaciente.paciente.edad} años</strong></span>

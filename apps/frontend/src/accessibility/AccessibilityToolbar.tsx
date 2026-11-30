@@ -62,8 +62,8 @@ export const AccessibilityToolbar: React.FC = () => {
       </div>
       
       {/* 1. Agrandar texto (Conectado a setFontSize) */}
-      <div className="control-group">
-        <label>Tamaño de Texto:</label>
+      <div className="control-group" role="group" aria-label="Tamaño de Texto">
+        <span className="control-label">Tamaño de Texto:</span>
         <button 
           tabIndex={0} 
           className={fontSize === 'normal' ? 'active-btn' : ''}
@@ -91,8 +91,8 @@ export const AccessibilityToolbar: React.FC = () => {
       </div>
 
       {/* 2. Daltonismo y Contraste (Conectado a setColorMode) */}
-      <div className="control-group">
-        <label>Modo Visual / Daltonismo:</label>
+      <div className="control-group" role="group" aria-label="Modo Visual y Daltonismo">
+        <span className="control-label">Modo Visual / Daltonismo:</span>
         <button 
           tabIndex={0} 
           className={colorMode === 'normal' ? 'active-btn' : ''}
