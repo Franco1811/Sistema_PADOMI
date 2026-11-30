@@ -30,6 +30,7 @@ export function FiltrosPanel({
           <Search className="search-icon" size={20} />
           <input
             type="text"
+            aria-label="Buscar paciente por nombre o DNI"
             placeholder="Buscar paciente por nombre o DNI..."
             className="search-input"
             value={busqueda}

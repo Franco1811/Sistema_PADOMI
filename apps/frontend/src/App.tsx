@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { AuthService } from './services/auth.service';
 import type { Usuario } from './services/auth.service';
 import { ThemeToggle } from './components/ThemeToggle';
-import { ToastContainer } from './components/ToastContainer';
 import type { ToastItem } from './components/ToastContainer';
 import { LoginView } from './views/LoginView';
-import { AdminView } from './views/AdminView';
-import { MedicoView } from './views/MedicoView';
+
+const AdminView = lazy(() => import('./views/AdminView').then(m => ({ default: m.AdminView })));
+const MedicoView = lazy(() => import('./views/MedicoView').then(m => ({ default: m.MedicoView })));
+const ToastContainer = lazy(() => import('./components/ToastContainer').then(m => ({ default: m.ToastContainer })));
 
 export default function App() {
   // Estados de Autenticación
@@ -62,19 +63,27 @@ export default function App() {
 
       {!token || !usuario ? (
         <LoginView onLoginSuccess={handleLoginSuccess} />
-      ) : usuario.rol.nombre === 'ADMIN' ? (
-        <AdminView usuario={usuario} token={token} onLogout={handleLogout} />
       ) : (
-        <MedicoView 
-          usuario={usuario} 
-          token={token} 
-          onLogout={handleLogout} 
-          addToast={addToast} 
-        />
+        <Suspense fallback={null}>
+          {usuario.rol.nombre === 'ADMIN' ? (
+            <AdminView usuario={usuario} token={token} onLogout={handleLogout} />
+          ) : (
+            <MedicoView 
+              usuario={usuario} 
+              token={token} 
+              onLogout={handleLogout} 
+              addToast={addToast} 
+            />
+          )}
+        </Suspense>
       )}
 
       {/* Notificaciones flotantes en tiempo real */}
-      <ToastContainer toasts={toasts} removeToast={removeToast} />
+      {toasts.length > 0 && (
+        <Suspense fallback={null}>
+          <ToastContainer toasts={toasts} removeToast={removeToast} />
+        </Suspense>
+      )}
     </div>
   );
 }

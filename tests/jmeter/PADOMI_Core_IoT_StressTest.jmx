@@ -29,7 +29,6 @@
           </elementProp>
         </collectionProp>
       </elementProp>
-      <boolProp name="TestPlan.functional_mode">false</boolProp>
     </TestPlan>
     <hashTree>
       <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Cabeceras Globales HTTP (JSON)">
@@ -101,7 +100,7 @@
           <hashTree/>
         </hashTree>
       </hashTree>
-      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="02. CORE CU-08: Resiliencia ante Bombardeo de Sensores Averiados con Lecturas Negativas">
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="02. CORE CU-08: Resiliencia ante Bombardeo de Sensores Averiados con Lecturas Negativas" enabled="true">
         <intProp name="ThreadGroup.num_threads">10</intProp>
         <intProp name="ThreadGroup.ramp_time">2</intProp>
         <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
@@ -235,7 +234,7 @@
         <stringProp name="filename"></stringProp>
       </ResultCollector>
       <hashTree/>
-      <ResultCollector guiclass="TableVisualizer" testclass="ResultCollector" testname="3. Ver Resultados en Tabla (50 Muestras Concurrentes)">
+      <ResultCollector guiclass="TableVisualizer" testclass="ResultCollector" testname="3. Ver Resultados en Tabla (50 Muestras Concurrentes)" enabled="true">
         <boolProp name="ResultCollector.error_logging">false</boolProp>
         <objProp>
           <name>saveConfig</name>

@@ -26,7 +26,7 @@ export function PacienteCard({ p, onClick }: PacienteCardProps) {
       onClick={onClick}
     >
       <div className="patient-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-        <h3 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>{p.paciente.nombres}</h3>
+        <h2 style={{ fontSize: '1.15rem', fontWeight: 700, margin: 0, color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>{p.paciente.nombres}</h2>
         <span className={`severity-badge ${severityClass}`} style={{ flexShrink: 0 }}>{badgeLabel}</span>
       </div>
 

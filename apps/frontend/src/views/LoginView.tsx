@@ -1,14 +1,13 @@
 import { useState } from 'react';
-import { Mail, Lock, AlertTriangle, Info } from 'lucide-react';
 import { AuthService } from '../services/auth.service';
 import type { Usuario } from '../services/auth.service';
 
 import essaludLogo from '../assets/essalud-logo.png';
 
 // ============================================================================
-// CONFIGURACIÓN DEL LOGO DE ESSALUD:
+// CONFIGURACIÓN DEL LOGO DE ESSALUD (Local optimizado 4.8 KB):
 // ============================================================================
-export const LOGO_ESSALUD_URL = 'https://upload.wikimedia.org/wikipedia/commons/5/56/Logo_EsSalud.png';
+export const LOGO_ESSALUD_URL = essaludLogo;
 
 interface LoginViewProps {
   onLoginSuccess: (token: string, usuario: Usuario) => void;
@@ -46,6 +45,8 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
             <img
               src={LOGO_ESSALUD_URL}
               alt="EsSalud"
+              width={180}
+              height={42}
               className="login-logo-essalud"
             />
 
@@ -58,7 +59,10 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
 
           {loginError && (
             <div className="alert-item-row critico" style={{ padding: '0.85rem 1rem', borderRadius: '12px' }}>
-              <AlertTriangle size={18} style={{ color: 'var(--critico-color)' }} />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--critico-color)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <path d="M12 9v4M12 17h.01" />
+              </svg>
               <span style={{ fontSize: '0.85rem', fontWeight: 500 }}>{loginError}</span>
             </div>
           )}
@@ -67,7 +71,10 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
             <div className="login-input-group">
               <label htmlFor="login-email">Correo Electrónico Institucional</label>
               <div className="login-input-wrapper">
-                <Mail className="login-input-icon" size={18} />
+                <svg className="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
                 <input
                   type="email"
                   id="login-email"
@@ -93,7 +100,10 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
                 </button>
               </div>
               <div className="login-input-wrapper">
-                <Lock className="login-input-icon" size={18} />
+                <svg className="login-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
                 <input
                   type="password"
                   id="login-pass"
@@ -120,13 +130,16 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
       {/* Lado del Banner (Derecho) */}
       <div className="login-banner-side">
         <img
-          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+          src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=640&q=65&fm=webp"
           alt="Telemonitoreo PADOMI"
+          width={640}
+          height={720}
+          fetchPriority="high"
           className="login-banner-fullscreen-image"
         />
         <div className="login-banner-overlay-gradient"></div>
         <div className="login-banner-content-overlay">
-          <h3>Monitoreo Continuo 24/7</h3>
+          <h2 style={{ fontSize: '2rem', fontWeight: 800, marginBottom: '0.75rem', color: '#ffffff' }}>Monitoreo Continuo 24/7</h2>
           <p>El sistema de telemetría PADOMI procesa señales biométricas en tiempo real, facilitando la intervención oportuna en emergencias críticas.</p>
         </div>
       </div>
@@ -136,7 +149,10 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
         <div className="login-modal-overlay">
           <div className="login-modal">
             <div className="login-modal-header">
-              <Info size={36} style={{ color: 'var(--essalud-azul)' }} />
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--essalud-azul)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
               <h2>RESTABLECER CONTRASEÑA</h2>
             </div>
             <div className="login-modal-body">

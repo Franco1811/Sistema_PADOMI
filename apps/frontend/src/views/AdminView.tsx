@@ -633,6 +633,7 @@ export function AdminView({ usuario, token, onLogout }: AdminViewProps) {
                     <Search size={18} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />
                     <input
                       type="text"
+                      aria-label="Buscar paciente por nombre, DNI o código"
                       placeholder="Buscar por nombre, DNI o código..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
