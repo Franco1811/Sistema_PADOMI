@@ -1,6 +1,7 @@
 import { Builder, WebDriver } from 'selenium-webdriver';
 import chrome from 'selenium-webdriver/chrome';
 import * as assert from 'assert';
+import * as crypto from 'crypto';
 import { SELENIUM_CONFIG, pausaVisual } from './config/selenium.config';
 import { LoginPage } from './pages/login.page';
 import { AdminMetricasPage } from './pages/admin-metricas.page';
@@ -65,7 +66,7 @@ async function ejecutarSuiteSeleniumCore(): Promise<void> {
     await adminMetricasPage.abrirCatalogoMetricas();
     await adminMetricasPage.abrirModalNuevaMetrica();
 
-    const sufijo = Math.floor(100 + Math.random() * 900);
+    const sufijo = crypto.randomInt(100, 999);
     const nombreMetrica = `Oximetría Capilar Selenium ${sufijo}`;
 
     console.log('  [Paso 1.3] Inyectando umbral clínico INVERTIDO (Mínimo: 140 >= Máximo: 90)...');

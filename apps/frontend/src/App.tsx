@@ -49,7 +49,7 @@ export default function App() {
 
   const addToast = (titulo: string, mensaje: string, severidad: 'CRITICO' | 'ADVERTENCIA' | 'INFO' | 'EXITO') => {
     const nuevoToast: ToastItem = {
-      id: Math.random().toString(),
+      id: crypto.randomUUID(),
       titulo,
       mensaje,
       severidad

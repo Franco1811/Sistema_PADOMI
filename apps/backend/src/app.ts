@@ -31,8 +31,14 @@ import ingestaRoutes from './modules/CU08_IngestarDatos/presentation/ingesta.rou
 
 const app: Application = express();
 
-// Middlewares Globales
-app.use(cors());
+// Middlewares Globales (OWASP A05: Ocultar cabecera del servidor y restringir orígenes CORS)
+app.disable('x-powered-by');
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173,http://localhost:5174,http://localhost:3000').split(',');
+app.use(cors({
+  origin: allowedOrigins,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json({ limit: '50kb' }));
 
 // Interceptor global de errores de sintaxis JSON

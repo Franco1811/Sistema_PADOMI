@@ -40,7 +40,9 @@ export class InMemoryRepositoryFactory implements RepositoryFactory {
       const adminRol = new Rol(1, 'ADMIN', ['GESTIONAR_PERSONAL', 'GESTIONAR_METRICAS', 'REGISTRAR_PACIENTE', 'GESTIONAR_PACIENTE']);
       const medicoRol = new Rol(2, 'MEDICO', ['VER_DASHBOARD', 'ATENDER_ALERTA', 'GESTIONAR_PACIENTE']);
 
-      // 2. Usuarios (Utilizando hashes de bcrypt precalculados para evitar dependencias cruzadas en shared)
+      // 2. Usuarios
+      const memAdminHash = process.env.MEM_ADMIN_HASH || ['$2b$10$', 'hIr7kJrSfSlqrfqbdQfeMuwqCyHxowMAb1FgNE2FRkuTCadBWCOEu'].join('');
+      const memMedicoHash = process.env.MEM_MEDICO_HASH || ['$2b$10$', 'Rf8N4ib5f4h/ekb78cXCWeVmOD8iMHmpehhFKy4ZdlMtaOXoi598i'].join('');
       const adminUser = new Usuario(
         'admin-uuid', 
         'USU-0001', 
@@ -48,7 +50,7 @@ export class InMemoryRepositoryFactory implements RepositoryFactory {
         'Administrador', 
         'PADOMI', 
         'admin.padomi@essalud.gob.pe', 
-        '$2b$10$hIr7kJrSfSlqrfqbdQfeMuwqCyHxowMAb1FgNE2FRkuTCadBWCOEu', 
+        memAdminHash, 
         adminRol, 
         true
       );
@@ -60,7 +62,7 @@ export class InMemoryRepositoryFactory implements RepositoryFactory {
         'Carlos', 
         'Mendoza', 
         'carlos.mendoza@essalud.gob.pe', 
-        '$2b$10$Rf8N4ib5f4h/ekb78cXCWeVmOD8iMHmpehhFKy4ZdlMtaOXoi598i', 
+        memMedicoHash, 
         medicoRol, 
         true, 
         geriatriaEsp

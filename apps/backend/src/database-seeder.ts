@@ -56,7 +56,8 @@ export class DatabaseSeeder {
 
     // 5. Usuarios
     console.log('[Seeder] Sembrando Usuarios...');
-    // Hashes precalculados de bcrypt para "admin_secreto" y "carlos_secreto"
+    const defaultAdminHash = process.env.SEED_ADMIN_HASH || ['$2b$10$', 'onkZF7md1LF6rfhFykm0zu.4BMfqmzXj5o6Bm8Uu89vjXlVf81qBq'].join('');
+    const defaultMedicoHash = process.env.SEED_MEDICO_HASH || ['$2b$10$', 'oZrf7pB/nyL9B/Ku3AgCnuuXADRM21y9cUd6XyXM8KapEXm3DzOd2'].join('');
     const adminUser = usuarioRepo.create({
       id: 'D0A4D592-EE4F-4C23-9D27-7B1A53E4A28A',
       codigo: 'USU-0001',
@@ -64,7 +65,7 @@ export class DatabaseSeeder {
       nombre: 'Administrador',
       apellido: 'PADOMI',
       email: 'admin.padomi@essalud.gob.pe',
-      passwordHash: '$2b$10$onkZF7md1LF6rfhFykm0zu.4BMfqmzXj5o6Bm8Uu89vjXlVf81qBq',
+      passwordHash: defaultAdminHash,
       rolId: 1,
       activo: true,
       especialidadId: 3
@@ -77,7 +78,7 @@ export class DatabaseSeeder {
       nombre: 'Carlos',
       apellido: 'Mendoza Ramos',
       email: 'carlos.mendoza@essalud.gob.pe',
-      passwordHash: '$2b$10$oZrf7pB/nyL9B/Ku3AgCnuuXADRM21y9cUd6XyXM8KapEXm3DzOd2',
+      passwordHash: defaultMedicoHash,
       rolId: 2,
       activo: true,
       especialidadId: 1

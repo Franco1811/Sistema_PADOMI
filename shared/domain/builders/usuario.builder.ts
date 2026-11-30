@@ -78,7 +78,8 @@ export class UsuarioBuilder {
     let espEntity: Especialidad | undefined;
     if (this.especialidad) {
       if (typeof this.especialidad === 'string') {
-        espEntity = new Especialidad(Math.floor(Math.random() * 1000) + 1, this.especialidad);
+        const deterministicId = (this.especialidad.length * 31) % 1000 + 1;
+        espEntity = new Especialidad(deterministicId, this.especialidad);
       } else {
         espEntity = this.especialidad;
       }
